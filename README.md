@@ -111,7 +111,7 @@ Copy the applicable template into a repository as its root `AGENTS.md`, then add
 
 ## Updating skills
 
-Edit `skills/` only; the plugin and `.agents/skills/` are symlinks. Review a skill here first. Product-specific command behavior should be checked against [`flisk`](https://github.com/flisk-sh/flisk) before publishing. Keep any mirror in the CLI repository synchronized from this source.
+Edit `skills/` only; the plugin and `.agents/skills/` are symlinks (on Windows, clone with symlink support enabled, e.g. `git config core.symlinks true`). Review a skill here first. Product-specific command behavior should be checked against [`flisk`](https://github.com/flisk-sh/flisk) before publishing. Keep any mirror in the CLI repository synchronized from this source.
 
 ## For agents and LLMs
 
