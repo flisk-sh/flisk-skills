@@ -6,6 +6,7 @@ Run `flisk doctor`, then `flisk up`, from the project root. One maintained copy 
 
 ## Skills
 
+- [workflow-authoring](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/workflow-authoring/SKILL.md): reference for writing a Workflow tool script (script API, resume, quality patterns); copied from the Claude Code built-in skill for harnesses like flisk-code
 - [flisk-doctor](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/flisk-doctor/SKILL.md): check or repair the machine and project before `flisk up` (`--all`, `--json`, `--fix`)
 - [flisk-troubleshoot](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/flisk-troubleshoot/SKILL.md): diagnose a stack that started and then failed: red Tilt resources, crash loops, unhealthy services, an overloaded machine
 - [flisk-scaffold](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/flisk-scaffold/SKILL.md): start a project (blank or from a starter or example) and add new services with `flisk resource`
