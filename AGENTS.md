@@ -9,6 +9,12 @@
 
 Each skill is a folder under `skills/` with a `SKILL.md`:
 
+- `skills/loop/SKILL.md`: Run a prompt or check again and again on an interval, or until a condition is met, for example 'check the deploy every 5 minutes' or 'keep going until the tests pass'.
+- `skills/simplify/SKILL.md`: Review code you just changed for reuse, needless complexity and wasted work, then apply the fixes.
+- `skills/code-review/SKILL.md`: Review a pull request or a set of local changes for correctness, security, performance, tests and design, and report findings by severity.
+- `skills/debugging/SKILL.md`: Find the root cause of a bug, failing test or error before changing code.
+- `skills/tdd/SKILL.md`: Build or fix code test-first: write a failing test, make it pass with the least code, then clean up.
+- `skills/commit/SKILL.md`: Write a clear Conventional Commit message for the staged or current changes and commit them.
 - `skills/flisk-doctor/SKILL.md`: check or repair the machine and project before `flisk up` (`--all`, `--json`, `--fix`).
 - `skills/flisk-troubleshoot/SKILL.md`: diagnose a stack that started and then failed: red Tilt resources, crash loops, unhealthy services, an overloaded machine.
 - `skills/flisk-scaffold/SKILL.md`: start a project (blank or from a starter or example) and add new services with `flisk resource`.

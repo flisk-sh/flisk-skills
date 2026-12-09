@@ -7,6 +7,12 @@ Run `flisk doctor`, then `flisk up`, from the project root. One maintained copy 
 ## Skills
 
 - [workflow-authoring](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/workflow-authoring/SKILL.md): reference for writing a Workflow tool script (script API, resume, quality patterns); copied from the Claude Code built-in skill for harnesses like flisk-code
+- [loop](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/loop/SKILL.md): Run a prompt or check again and again on an interval, or until a condition is met, for example 'check the deploy every 5 minutes' or 'keep going until the tests pass'
+- [simplify](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/simplify/SKILL.md): Review code you just changed for reuse, needless complexity and wasted work, then apply the fixes
+- [code-review](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/code-review/SKILL.md): Review a pull request or a set of local changes for correctness, security, performance, tests and design, and report findings by severity
+- [debugging](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/debugging/SKILL.md): Find the root cause of a bug, failing test or error before changing code
+- [tdd](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/tdd/SKILL.md): Build or fix code test-first: write a failing test, make it pass with the least code, then clean up
+- [commit](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/commit/SKILL.md): Write a clear Conventional Commit message for the staged or current changes and commit them
 - [flisk-doctor](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/flisk-doctor/SKILL.md): check or repair the machine and project before `flisk up` (`--all`, `--json`, `--fix`)
 - [flisk-troubleshoot](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/flisk-troubleshoot/SKILL.md): diagnose a stack that started and then failed: red Tilt resources, crash loops, unhealthy services, an overloaded machine
 - [flisk-scaffold](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/flisk-scaffold/SKILL.md): start a project (blank or from a starter or example) and add new services with `flisk resource`
