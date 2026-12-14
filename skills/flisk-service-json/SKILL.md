@@ -37,4 +37,4 @@ Every resource is one `services/<stack>/<name>/service.json`. Flisk generates th
 - Prefer the CLI for new services: `flisk resource` writes a manifest that satisfies the schema.
 - `dependencies` and `envVars` are deprecated names for `dependsOn` and `params`; `flisk config migrate` moves old manifests (including `type` to `appType`) to the current schema.
 - Do not put secret values or `jwtSecret` here; values go in the project `.env`.
-- Schema: [`runtime/engine/schemas/service-schema.json`](https://github.com/flisk-sh/flisk/blob/main/runtime/engine/schemas/service-schema.json). Reference: [docs/service-json.md](https://github.com/flisk-sh/flisk/blob/main/docs/service-json.md).
+- Schema: [`runtime/engine/schemas/service-schema.json`](https://github.com/flisk-sh/flisk-cli/blob/main/runtime/engine/schemas/service-schema.json). Reference: [docs/service-json.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/service-json.md).

@@ -64,4 +64,4 @@ Run `flisk doctor`, then `flisk up`, from the project root. One maintained copy 
 
 - [Flisk docs](https://flisk.sh/docs/quickstart/): quick start and configuration
 - [Flisk llms.txt](https://flisk.sh/llms.txt): index of the Flisk site, docs and reference landscapes
-- [flisk](https://github.com/flisk-sh/flisk): the CLI source and `cli/README.md` command reference
+- [flisk](https://github.com/flisk-sh/flisk-cli): the CLI source and `cli/README.md` command reference

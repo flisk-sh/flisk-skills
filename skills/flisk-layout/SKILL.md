@@ -32,4 +32,4 @@ One Flisk project is one repository tree: the CLI finds services by walking the 
 
 - Install the skills once per machine or project; do not copy the catalog into every service repo.
 - Keep `service.json` the single source of truth; never edit generated files to make a layout work.
-- Guide, including the 5, 20 and 50 service layouts: [docs/layout.md](https://github.com/flisk-sh/flisk/blob/main/docs/layout.md).
+- Guide, including the 5, 20 and 50 service layouts: [docs/layout.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/layout.md).

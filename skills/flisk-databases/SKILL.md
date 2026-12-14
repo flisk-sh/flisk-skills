@@ -20,7 +20,7 @@ Every Flisk project gets one shared Postgres; you do not add one. Each stack get
    flisk resource orders-api --type backend --feature drizzle --stack shop --yes  # Drizzle client in src/db.ts + /health/db, no migrator
    ```
    For an existing service, add `"prisma"` to `featuresEnabled` in its `service.json` once it has a `prisma/schema.prisma`.
-2. Run migrations in their own migrator resource, never from the API's start script. Prisma gets one generated. For Drizzle, Atlas, Dbmate, TypeORM, MikroORM or Ptah, copy the matching one-shot job from [examples/byo-jobs](https://github.com/flisk-sh/flisk/tree/main/examples/byo-jobs) and register it with `--type bring-your-own --restart no`.
+2. Run migrations in their own migrator resource, never from the API's start script. Prisma gets one generated. For Drizzle, Atlas, Dbmate, TypeORM, MikroORM or Ptah, copy the matching one-shot job from [examples/byo-jobs](https://github.com/flisk-sh/flisk-cli/tree/main/examples/byo-jobs) and register it with `--type bring-your-own --restart no`.
 3. Read the connection string from the environment (`DATABASE_URL`); do not hard-code one.
 4. `flisk up <stack>` starts Postgres, then the migrator, then the services that depend on it.
 5. If a connection or migration fails, run `flisk doctor` (it checks `DB_PASSWORD` and `DATABASE_URL` in `.env`) and read the migrator's logs with `flisk logs -s <name>-migrator`.

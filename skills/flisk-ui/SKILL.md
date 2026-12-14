@@ -34,4 +34,4 @@ metadata:
 - The UI is for looking. Changes still go through `service.json` and the CLI (`flisk resource`, `flisk up`, `flisk restart`).
 - If Events says "Tilt is not running or its UI is unreachable", run `flisk up`, then press `r`.
 - Do not drive it from an agent or CI; it needs a TTY. Use the `--json` commands instead.
-- Full key list: [docs/ui.md](https://github.com/flisk-sh/flisk/blob/main/docs/ui.md).
+- Full key list: [docs/ui.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/ui.md).

@@ -50,4 +50,4 @@ Flisk runs one Postgres container per project. Each stack has its own database i
 - Volumes survive `flisk down` by design; `flisk down --prune-networks` removes networks, not volumes. Ask before removing a volume.
 - Flisk has no `db reset` or `db seed` command; use the steps above.
 - Never commit dumps, local data or `.env`. Anonymise any dump that comes from production.
-- Details and a worked seed example: [docs/data.md](https://github.com/flisk-sh/flisk/blob/main/docs/data.md).
+- Details and a worked seed example: [docs/data.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/data.md).

@@ -45,4 +45,4 @@ Run `flisk mcp` (stdio) so the coding agent drives the stack itself: `agent_list
 
 - Keep the contract routes; Tilt and the CLI rely on them. An agent scaffolded before `GET /sessions` existed returns 404 and the CLI reports `SESSION_LIST_UNSUPPORTED`; copy that handler from a new scaffold.
 - Keep everything in the local Docker + Tilt stack; do not invent Kubernetes or another orchestrator.
-- Guide: [docs/agents/ai-agents.md](https://github.com/flisk-sh/flisk/blob/main/docs/agents/ai-agents.md).
+- Guide: [docs/agents/ai-agents.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/agents/ai-agents.md).
