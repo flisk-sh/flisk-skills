@@ -27,7 +27,7 @@ curl -fsSL https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/rules/AG
 
 `install.sh` flags: `--agent claude|codex|opencode|cursor|agents`, `--global`, `--project` (default). It only creates symlinks (never copies markdown, never uses `sudo`).
 
-[Website](https://flisk.sh/) · [Agents guide](https://flisk.sh/docs/agents/) · [Quickstart](https://flisk.sh/docs/quickstart/) · [flisk](https://github.com/flisk-sh/flisk) · [skills.sh](https://skills.sh/flisk-sh/tdk-skills) · [Report a bug](https://github.com/flisk-sh/flisk-skills/issues)
+[Website](https://flisk.sh/) · [Agents guide](https://flisk.sh/docs/agents/) · [Quickstart](https://flisk.sh/docs/quickstart/) · [flisk](https://github.com/flisk-sh/flisk-cli) · [skills.sh](https://skills.sh/flisk-sh/tdk-skills) · [Report a bug](https://github.com/flisk-sh/flisk-skills/issues)
 
 If Flisk Skills help your agents, a ⭐ on [this repo](https://github.com/flisk-sh/flisk-skills) helps other developers find them.
 
@@ -79,7 +79,7 @@ If Flisk Skills help your agents, a ⭐ on [this repo](https://github.com/flisk-
 | `flisk-contributing` | Contribute to the flisk CLI repository itself. |
 | `layer-autoresearch` | Contributor experiment loop that optimises the L1-L4 Docker layers (keep/discard). |
 
-`flisk project` also writes a smaller set of project skills (`flisk-build`, `flisk-resource`, `flisk-up`, `flisk-status` and the recipes) into every new project; those live in [flisk](https://github.com/flisk-sh/flisk/tree/main/.claude/skills).
+`flisk project` also writes a smaller set of project skills (`flisk-build`, `flisk-resource`, `flisk-up`, `flisk-status` and the recipes) into every new project; those live in [flisk](https://github.com/flisk-sh/flisk-cli/tree/main/.claude/skills).
 
 The AI review buttons skill that used to be here as `flisk-pr-review-buttons` is not Flisk-specific; use [`gh-pr-review-buttons`](https://github.com/odykyi/gh-skills/tree/main/skills/gh-pr-review-buttons) from odykyi/gh-skills.
 
@@ -111,7 +111,7 @@ Copy the applicable template into a repository as its root `AGENTS.md`, then add
 
 ## Updating skills
 
-Edit `skills/` only; the plugin and `.agents/skills/` are symlinks (on Windows, clone with symlink support enabled, e.g. `git config core.symlinks true`). Review a skill here first. Product-specific command behavior should be checked against [`flisk`](https://github.com/flisk-sh/flisk) before publishing. Keep any mirror in the CLI repository synchronized from this source.
+Edit `skills/` only; the plugin and `.agents/skills/` are symlinks (on Windows, clone with symlink support enabled, e.g. `git config core.symlinks true`). Review a skill here first. Product-specific command behavior should be checked against [`flisk`](https://github.com/flisk-sh/flisk-cli) before publishing. Keep any mirror in the CLI repository synchronized from this source.
 
 ## For agents and LLMs
 

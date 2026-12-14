@@ -45,4 +45,4 @@ Cluster: helm upgrade …       → Deployment and Service in Kubernetes
 - Flisk has no command that exports Helm values or Kubernetes manifests. Do not generate cluster manifests from Flisk.
 - Flisk does not set replicas, PVCs, IRSA, HPA, node selectors or ingress classes.
 - If `helm install`, Compose or an existing Tilt setup already gives a working local environment, Flisk may not be needed; say so.
-- Guides: [docs/with-helm.md](https://github.com/flisk-sh/flisk/blob/main/docs/with-helm.md) and [docs/scope.md](https://github.com/flisk-sh/flisk/blob/main/docs/scope.md).
+- Guides: [docs/with-helm.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/with-helm.md) and [docs/scope.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/scope.md).

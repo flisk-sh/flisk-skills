@@ -18,7 +18,7 @@ metadata:
    - `flisk upgrade --all --dry-run` lists every Flisk install on `PATH`; `flisk upgrade --all` updates each of them.
    - A specific version from npm: `npm install -g @flisk-sh/flisk@<version>`.
 3. In each project run `flisk doctor`, then `flisk up`. `flisk up` regenerates the service files; run `flisk config regenerate` if `flisk config verify` still reports project-level drift.
-4. Read the [changelog](https://github.com/flisk-sh/flisk/blob/main/docs/CHANGELOG.md) for flags that were renamed or are scheduled for removal.
+4. Read the [changelog](https://github.com/flisk-sh/flisk-cli/blob/main/docs/CHANGELOG.md) for flags that were renamed or are scheduled for removal.
 
 ## Keep a team on one version
 
@@ -34,4 +34,4 @@ Add a floor to `.flisk/project.json` and commit it:
 
 - Never hand-merge generated files after an upgrade; regenerate them.
 - Do not run `flisk upgrade` inside tests or probes: on a git-linked install it updates and rebuilds that checkout.
-- Guide: [docs/upgrading.md](https://github.com/flisk-sh/flisk/blob/main/docs/upgrading.md).
+- Guide: [docs/upgrading.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/upgrading.md).

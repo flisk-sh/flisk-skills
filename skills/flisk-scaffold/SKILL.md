@@ -27,7 +27,7 @@ Use the CLI to generate a consistent `service.json` and starter code instead of 
 | `user-management` | Admin and portal apps, an audit API and worker |
 | `erp` | About 100 services: a scale test, not an app to build on |
 
-The flisk repository also has small reference projects under [`examples/`](https://github.com/flisk-sh/flisk/tree/main/examples) (`one-backend`, `one-backend-python`, `one-backend-helm`, `byo`, `byo-jobs`). Read their `service.json` files to see a supported pattern.
+The flisk repository also has small reference projects under [`examples/`](https://github.com/flisk-sh/flisk-cli/tree/main/examples) (`one-backend`, `one-backend-python`, `one-backend-helm`, `byo`, `byo-jobs`). Read their `service.json` files to see a supported pattern.
 
 ## Add a resource
 

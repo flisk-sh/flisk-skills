@@ -44,4 +44,4 @@ metadata:
 - Never commit real secrets, `.env` files or license keys, and never print secret values.
 - `.flisk/.project-id` is local machine state; make sure the project's `.gitignore` covers it.
 - Do not edit the generated env files; change `params` or `.env`.
-- Guide: [docs/environment.md](https://github.com/flisk-sh/flisk/blob/main/docs/environment.md).
+- Guide: [docs/environment.md](https://github.com/flisk-sh/flisk-cli/blob/main/docs/environment.md).
