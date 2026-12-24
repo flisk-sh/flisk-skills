@@ -15,6 +15,15 @@ Each skill is a folder under `skills/` with a `SKILL.md`:
 - `skills/debugging/SKILL.md`: Find the root cause of a bug, failing test or error before changing code.
 - `skills/tdd/SKILL.md`: Build or fix code test-first: write a failing test, make it pass with the least code, then clean up.
 - `skills/commit/SKILL.md`: Write a clear Conventional Commit message for the staged or current changes and commit them.
+- `skills/agent-setup/SKILL.md`: audit how a repository or organisation is set up for coding agents against 12 habits, and close the gaps.
+- `skills/project-principles/SKILL.md`: write `docs/PRODUCT.md`, `docs/DESIGN.md`, a `docs/SECURITY.md` threat model and decision records (ADRs).
+- `skills/weekly-upkeep/SKILL.md`: scheduled maintenance nobody asks for: dead code, flaky tests, slow CI, bundle size, stale docs.
+- `skills/verify-change/SKILL.md`: prove that a change works in the running product before calling it done.
+- `skills/steward-pr/SKILL.md`: take an open pull request to ready: failing checks, review comments, conflicts.
+- `skills/optimize-to-target/SKILL.md`: measure, change and measure again until a stated speed, size or cost target is met.
+- `skills/explain-code/SKILL.md`: explain a codebase or change with a diagram, an interactive page or a short video.
+- `skills/save-learnings/SKILL.md`: turn what a session learned into a skill, an `AGENTS.md` line, a decision record or a test.
+- `skills/flisk-org/SKILL.md`: work across the flisk-sh GitHub organisation: where things are, what is automated, how a change is merged.
 - `skills/flisk-doctor/SKILL.md`: check or repair the machine and project before `flisk up` (`--all`, `--json`, `--fix`).
 - `skills/flisk-troubleshoot/SKILL.md`: diagnose a stack that started and then failed: red Tilt resources, crash loops, unhealthy services, an overloaded machine.
 - `skills/flisk-scaffold/SKILL.md`: start a project (blank or from a starter or example) and add new services with `flisk resource`.
