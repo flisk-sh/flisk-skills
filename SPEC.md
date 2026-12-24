@@ -24,12 +24,14 @@ AGENTS.md
 agent.yaml
 install.sh
 .claude-plugin/marketplace.json
-plugins/flisk-cli/skills -> ../../skills      (symlink)
+plugins/br/skills/<name> -> ../../../skills/<name>         (symlinks, the br: skills)
+plugins/flisk-cli/skills/<name> -> ../../../skills/<name>  (symlinks, all the others)
 ```
 
 Each `SKILL.md` follows the [Agent Skills spec](https://agentskills.io/specification): YAML frontmatter, then markdown.
 
 - `name`: required. Must match the folder name, lowercase and hyphenated.
+  A prefix with a colon, such as `br:agent-setup`, is a Claude Code plugin name in front of the skill's name. It never goes into `name`, because the spec does not allow a colon there. To give a skill the `br:` prefix, link it in `plugins/br/skills/`.
 - `description`: required. Says what the skill does and when to use it, under 1024 characters. It is the trigger.
 - Body under about 500 lines. Long command tables go in `references/`.
 

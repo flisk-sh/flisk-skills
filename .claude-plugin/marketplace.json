@@ -12,6 +12,11 @@
       "name": "flisk-cli",
       "source": "./plugins/flisk-cli",
       "description": "Operate and troubleshoot the Flisk CLI in a project repository"
+    },
+    {
+      "name": "br",
+      "source": "./plugins/br",
+      "description": "Work with coding agents the way Boris Cherny describes"
     }
   ]
 }

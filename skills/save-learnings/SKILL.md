@@ -39,6 +39,6 @@ A chat ends and its knowledge goes with it. Keep the part that would change what
 
 ## In flisk-skills
 
-Add `skills/<name>/SKILL.md`, run `bash scripts/refresh-agents-skills-symlinks.sh`, and add a line to `AGENTS.md`, `llms.txt` and the table in `README.md`. Then run every check in `.github/workflows/validate-skills.yml`.
+Add `skills/<name>/SKILL.md`. If it is about working with agents in the style of Boris Cherny, also link it in `plugins/br/skills/`, which gives it the `br:` prefix. Then run `bash scripts/refresh-agents-skills-symlinks.sh`, and add a line to `AGENTS.md`, `llms.txt` and the table in `README.md`. Then run every check in `.github/workflows/validate-skills.yml`.
 
 The repository is public. Remove names, addresses, account details, internal links and anything a customer said.
