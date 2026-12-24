@@ -81,17 +81,19 @@ If Flisk Skills help your agents, a ⭐ on [this repo](https://github.com/flisk-
 
 ### Working with agents
 
-These are not about the Flisk CLI. `flisk-org` is for people who work in the flisk-sh organisation; the others fit any repository.
+These are not about the Flisk CLI. The `br:` skills come from Boris Cherny's post on how he uses Claude Code (linked in [`agent-setup`](skills/agent-setup/SKILL.md)) and fit any repository. `save-learnings` does too. `flisk-org` is for people who work in the flisk-sh organisation.
+
+To get the `br:` prefix, install the `br` plugin in Claude Code: `/plugin marketplace add flisk-sh/flisk-skills`, then `/plugin install br@flisk-skills`. You then type `/br:agent-setup`. With `install.sh` or `npx skills` the name has no prefix (`/agent-setup`), because the Agent Skills spec does not allow a colon in a skill's name.
 
 | Skill | Use |
 |---|---|
-| `agent-setup` | Audit how a repository or organisation is set up for coding agents against 12 habits, and close the gaps. |
-| `project-principles` | Write `docs/PRODUCT.md`, `docs/DESIGN.md`, a `docs/SECURITY.md` threat model and decision records (ADRs). |
-| `weekly-upkeep` | Scheduled maintenance nobody asks for: dead code, flaky tests, slow CI, bundle size, stale docs. |
-| `verify-change` | Prove that a change works in the running product before calling it done. |
-| `steward-pr` | Take an open pull request to ready: failing checks, review comments, conflicts. |
-| `optimize-to-target` | Measure, change and measure again until a stated speed, size or cost target is met. |
-| `explain-code` | Explain a codebase or change with a diagram, an interactive page or a short video. |
+| `br:agent-setup` | Audit how a repository or organisation is set up for coding agents against 12 habits, and close the gaps. |
+| `br:project-principles` | Write `docs/PRODUCT.md`, `docs/DESIGN.md`, a `docs/SECURITY.md` threat model and decision records (ADRs). |
+| `br:weekly-upkeep` | Scheduled maintenance nobody asks for: dead code, flaky tests, slow CI, bundle size, stale docs. |
+| `br:verify-change` | Prove that a change works in the running product before calling it done. |
+| `br:steward-pr` | Take an open pull request to ready: failing checks, review comments, conflicts. |
+| `br:optimize-to-target` | Measure, change and measure again until a stated speed, size or cost target is met. |
+| `br:explain-code` | Explain a codebase or change with a diagram, an interactive page or a short video. |
 | `save-learnings` | Turn what a session learned into a skill, an `AGENTS.md` line, a decision record or a test. |
 | `flisk-org` | Work across the flisk-sh GitHub organisation: where things are, what is automated, how a change is merged. |
 

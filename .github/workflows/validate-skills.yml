@@ -27,6 +27,8 @@ jobs:
         run: node --test scripts/validate-skills.test.mjs
       - name: Validate skills
         run: node scripts/validate-skills.mjs
+      - name: Test that each skill is in one plugin
+        run: node --test scripts/plugin-skills.test.mjs
       - name: Test README link checking
         run: node --test scripts/check-readme-links.test.mjs
       - name: Check README links

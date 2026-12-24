@@ -13,13 +13,13 @@ Run `flisk doctor`, then `flisk up`, from the project root. One maintained copy 
 - [debugging](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/debugging/SKILL.md): Find the root cause of a bug, failing test or error before changing code
 - [tdd](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/tdd/SKILL.md): Build or fix code test-first: write a failing test, make it pass with the least code, then clean up
 - [commit](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/commit/SKILL.md): Write a clear Conventional Commit message for the staged or current changes and commit them
-- [agent-setup](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/agent-setup/SKILL.md): audit how a repository or organisation is set up for coding agents against 12 habits, and close the gaps
-- [project-principles](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/project-principles/SKILL.md): write `docs/PRODUCT.md`, `docs/DESIGN.md`, a `docs/SECURITY.md` threat model and decision records (ADRs)
-- [weekly-upkeep](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/weekly-upkeep/SKILL.md): scheduled maintenance nobody asks for: dead code, flaky tests, slow CI, bundle size, stale docs
-- [verify-change](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/verify-change/SKILL.md): prove that a change works in the running product before calling it done
-- [steward-pr](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/steward-pr/SKILL.md): take an open pull request to ready: failing checks, review comments, conflicts
-- [optimize-to-target](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/optimize-to-target/SKILL.md): measure, change and measure again until a stated speed, size or cost target is met
-- [explain-code](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/explain-code/SKILL.md): explain a codebase or change with a diagram, an interactive page or a short video
+- [br:agent-setup](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/agent-setup/SKILL.md): audit how a repository or organisation is set up for coding agents against 12 habits, and close the gaps
+- [br:project-principles](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/project-principles/SKILL.md): write `docs/PRODUCT.md`, `docs/DESIGN.md`, a `docs/SECURITY.md` threat model and decision records (ADRs)
+- [br:weekly-upkeep](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/weekly-upkeep/SKILL.md): scheduled maintenance nobody asks for: dead code, flaky tests, slow CI, bundle size, stale docs
+- [br:verify-change](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/verify-change/SKILL.md): prove that a change works in the running product before calling it done
+- [br:steward-pr](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/steward-pr/SKILL.md): take an open pull request to ready: failing checks, review comments, conflicts
+- [br:optimize-to-target](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/optimize-to-target/SKILL.md): measure, change and measure again until a stated speed, size or cost target is met
+- [br:explain-code](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/explain-code/SKILL.md): explain a codebase or change with a diagram, an interactive page or a short video
 - [save-learnings](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/save-learnings/SKILL.md): turn what a session learned into a skill, an `AGENTS.md` line, a decision record or a test
 - [flisk-org](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/flisk-org/SKILL.md): work across the flisk-sh GitHub organisation: where things are, what is automated, how a change is merged
 - [flisk-doctor](https://raw.githubusercontent.com/flisk-sh/flisk-skills/main/skills/flisk-doctor/SKILL.md): check or repair the machine and project before `flisk up` (`--all`, `--json`, `--fix`)
