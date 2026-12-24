@@ -25,7 +25,7 @@ export function extractLinks(markdown) {
     if (end > start) links.add(markdown.slice(match.index, end).replace(/[.,;:]+$/, ''));
     scheme.lastIndex = end;
   }
-  return [...links].sort();
+  return [...links].sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
 }
 
 function isBadge(url, response) {

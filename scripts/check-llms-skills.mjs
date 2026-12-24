@@ -13,7 +13,7 @@ export function findUnlistedSkills(skillsDir, llmsPath) {
     .filter((entry) => entry.isDirectory() && existsSync(join(skillsDir, entry.name, 'SKILL.md')))
     .map((entry) => entry.name)
     .filter((name) => !listedIn(llms, name))
-    .sort();
+    .sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
 }
 
 const invokedDirectly = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
