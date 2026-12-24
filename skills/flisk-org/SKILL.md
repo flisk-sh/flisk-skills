@@ -44,8 +44,22 @@ More than 100 repositories, run mostly by automation. Many jobs you would do by 
 - Use a `claude/<scope>-<verb>-<object>-<6 hex>` branch. Sign off commits (`git commit -s`).
 - **A green `claude/*` pull request is merged by a job, without a person.** If someone has to decide first, open it as a draft or label it `hold`.
 - `secrets` and `ship` are never merged by that job.
-- A change needed in many repositories is a producer in gel's `lib/batch/`, not many pull requests by hand.
+- A change needed in many repositories is a producer in gel, not many pull requests by hand (see below).
 - A decision goes into `docs/adr/` of the repository it is about. Decisions about several repositories go into `gel` (automation) or `.github` (everything else).
+
+## Changing every repository at once
+
+1. Write a producer in gel's `lib/batch/` and register it in `lib/batch/index.mjs`. The interface is in `lib/batch/plan.mjs`, the process in [docs/batch-branch.md](https://github.com/flisk-sh/gel/blob/main/docs/batch-branch.md).
+2. Add its name to the table in gel's ADR 0039 and to the lists in the `tests/batch-*.test.mjs` files, which fail when a producer is missing.
+3. Skip what people copy (templates, starters, examples), and a target file that is a symlink. GitHub's contents API can return the text of the file a symlink points to, so check for mode `120000` in the git tree.
+4. Run the workflow with `dry_run=true`, then for one repository with `only=<name>`, before all of them.
+
+## Adding a scheduled cloud task
+
+1. Read `lib/cloud-tasks.mjs` in gel and the tasks it lists. Extend one if you can; the list is short on purpose.
+2. Let the task write its heartbeat file to gel's `cloud-tasks` branch at the start of every run, before it looks for work.
+3. Add it to `TASKS` in `lib/cloud-tasks.mjs` and describe it in gel's `AGENTS.md` under the same title, so that a task that stops raises an issue.
+4. Run it once before that pull request merges. Otherwise the first alarm is false.
 
 ## From a cloud session
 
