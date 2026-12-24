@@ -36,7 +36,7 @@ If Flisk Skills help your agents, a ⭐ on [this repo](https://github.com/flisk-
 - **One canonical copy.** Skills live under `skills/`; the installer and plugin only symlink them.
 - **Agent Skills spec.** Each skill has YAML frontmatter (`name`, `description`) that agents use as a trigger.
 - **Verified workflows.** Procedures come from real sessions on large stacks (including 100+ service ERP measurements).
-- **Local only.** Every skill reinforces that Flisk is Docker + Tilt on your machine, not a deploy tool.
+- **Local only.** Every Flisk CLI skill reinforces that Flisk is Docker + Tilt on your machine, not a deploy tool.
 
 ## Skills
 
@@ -78,6 +78,22 @@ If Flisk Skills help your agents, a ⭐ on [this repo](https://github.com/flisk-
 | `flisk-deploy-render` | Ship a working stack to Render. |
 | `flisk-contributing` | Contribute to the flisk CLI repository itself. |
 | `layer-autoresearch` | Contributor experiment loop that optimises the L1-L4 Docker layers (keep/discard). |
+
+### Working with agents
+
+These are not about the Flisk CLI. `flisk-org` is for people who work in the flisk-sh organisation; the others fit any repository.
+
+| Skill | Use |
+|---|---|
+| `agent-setup` | Audit how a repository or organisation is set up for coding agents against 12 habits, and close the gaps. |
+| `project-principles` | Write `docs/PRODUCT.md`, `docs/DESIGN.md`, a `docs/SECURITY.md` threat model and decision records (ADRs). |
+| `weekly-upkeep` | Scheduled maintenance nobody asks for: dead code, flaky tests, slow CI, bundle size, stale docs. |
+| `verify-change` | Prove that a change works in the running product before calling it done. |
+| `steward-pr` | Take an open pull request to ready: failing checks, review comments, conflicts. |
+| `optimize-to-target` | Measure, change and measure again until a stated speed, size or cost target is met. |
+| `explain-code` | Explain a codebase or change with a diagram, an interactive page or a short video. |
+| `save-learnings` | Turn what a session learned into a skill, an `AGENTS.md` line, a decision record or a test. |
+| `flisk-org` | Work across the flisk-sh GitHub organisation: where things are, what is automated, how a change is merged. |
 
 `flisk project` also writes a smaller set of project skills (`flisk-build`, `flisk-resource`, `flisk-up`, `flisk-status` and the recipes) into every new project; those live in [flisk](https://github.com/flisk-sh/flisk-cli/tree/main/.claude/skills).
 
