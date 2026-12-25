@@ -81,7 +81,7 @@ If Flisk Skills help your agents, a ⭐ on [this repo](https://github.com/flisk-
 
 ### Working with agents
 
-These are not about the Flisk CLI. The `br:` skills come from Boris Cherny's post on how he uses Claude Code (linked in [`agent-setup`](skills/agent-setup/SKILL.md)) and fit any repository. `save-learnings` does too. `flisk-org` is for people who work in the flisk-sh organisation.
+These are not about the Flisk CLI. The `br:` skills come from Boris Cherny's post on how he uses Claude Code (linked in [`agent-setup`](skills/agent-setup/SKILL.md)) and fit any repository. `save-learnings` and `direct-agents` do too. `flisk-org` is for people who work in the flisk-sh organisation.
 
 To get the `br:` prefix, install the `br` plugin in Claude Code: `/plugin marketplace add flisk-sh/flisk-skills`, then `/plugin install br@flisk-skills`. You then type `/br:agent-setup`. With `install.sh` or `npx skills` the name has no prefix (`/agent-setup`), because the Agent Skills spec does not allow a colon in a skill's name.
 
@@ -95,6 +95,7 @@ To get the `br:` prefix, install the `br` plugin in Claude Code: `/plugin market
 | `br:optimize-to-target` | Measure, change and measure again until a stated speed, size or cost target is met. |
 | `br:explain-code` | Explain a codebase or change with a diagram, an interactive page or a short video. |
 | `save-learnings` | Turn what a session learned into a skill, an `AGENTS.md` line, a decision record or a test. |
+| `direct-agents` | Direct several coding agents, threads or projects for one owner: who decides what, how approvals travel, what to report and what to measure. |
 | `flisk-org` | Work across the flisk-sh GitHub organisation: where things are, what is automated, how a change is merged. |
 
 `flisk project` also writes a smaller set of project skills (`flisk-build`, `flisk-resource`, `flisk-up`, `flisk-status` and the recipes) into every new project; those live in [flisk](https://github.com/flisk-sh/flisk-cli/tree/main/.claude/skills).
