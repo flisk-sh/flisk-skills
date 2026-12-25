@@ -4,7 +4,8 @@
 // most 100 items a page. A repository that could not be read to the end is marked incomplete and its comments are left
 // out, so a partial read never looks like a whole one.
 import { execFile } from 'node:child_process';
-import { mkdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, realpathSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
@@ -112,7 +113,7 @@ export async function collect(get, repos, since, startedAt = new Date().toISOStr
 
 async function main() {
   const { values } = parseArgs({
-    options: { repos: { type: 'string' }, org: { type: 'string' }, since: { type: 'string' }, out: { type: 'string', default: '.' } },
+    options: { repos: { type: 'string' }, org: { type: 'string' }, since: { type: 'string' } },
   });
   if (!values.repos === !values.org) throw new Error('give either --repos owner/name,owner/name or --org name');
   if (values.since && Number.isNaN(Date.parse(values.since))) throw new Error(`--since is not a date: ${values.since}`);
@@ -122,12 +123,13 @@ async function main() {
     : (await readAll(ghGet, `orgs/${values.org}/repos?sort=full_name`)).map((repo) => repo.full_name);
 
   const { comments, ledger } = await collect(ghGet, repos, since);
-  mkdirSync(values.out, { recursive: true });
-  writeFileSync(join(values.out, 'comments.jsonl'), comments.map((comment) => `${JSON.stringify(comment)}\n`).join(''));
-  writeFileSync(join(values.out, 'ledger.json'), `${JSON.stringify(ledger, null, 2)}\n`);
+  // Always a new folder of its own: no argument decides where this writes, and nothing lands in a checkout.
+  const out = mkdtempSync(join(tmpdir(), 'review-comments-'));
+  writeFileSync(join(out, 'comments.jsonl'), comments.map((comment) => `${JSON.stringify(comment)}\n`).join(''));
+  writeFileSync(join(out, 'ledger.json'), `${JSON.stringify(ledger, null, 2)}\n`);
 
   const missing = Object.entries(ledger.repos).filter(([, state]) => !state.complete);
-  console.log(`${comments.length} comments from ${repos.length - missing.length} of ${repos.length} repositories`);
+  console.log(`${comments.length} comments from ${repos.length - missing.length} of ${repos.length} repositories, in ${out}`);
   for (const [repo, state] of missing) console.error(`not read: ${repo}: ${state.error}`);
   if (missing.length) process.exitCode = 1;
 }
