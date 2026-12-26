@@ -24,6 +24,7 @@ Each skill is a folder under `skills/` with a `SKILL.md`:
 - `skills/explain-code/SKILL.md` (`br:explain-code` in the `br` plugin): explain a codebase or change with a diagram, an interactive page or a short video.
 - `skills/save-learnings/SKILL.md`: turn what a session learned into a skill, an `AGENTS.md` line, a decision record or a test.
 - `skills/direct-agents/SKILL.md`: direct several coding agents, threads or projects for one owner: who decides what, how approvals travel, what to report and what to measure.
+- `skills/comment-to-gel-rule/SKILL.md`: turn pull request review comments into GEL rules that find the same mistake in every repository and fix it.
 - `skills/flisk-org/SKILL.md`: work across the flisk-sh GitHub organisation: where things are, what is automated, how a change is merged.
 - `skills/flisk-doctor/SKILL.md`: check or repair the machine and project before `flisk up` (`--all`, `--json`, `--fix`).
 - `skills/flisk-troubleshoot/SKILL.md`: diagnose a stack that started and then failed: red Tilt resources, crash loops, unhealthy services, an overloaded machine.
