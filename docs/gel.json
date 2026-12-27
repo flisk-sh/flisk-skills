@@ -82,7 +82,7 @@
     "docker-pip-binary": "report",
     "workflow-pipe-to-shell": "report",
     "vite-client-types": "report",
-    "shared-files": "report",
+    "shared-files": "block",
     "crawl-loop": "report",
     "redundant-npm-install": "report",
     "said-untested": "report",

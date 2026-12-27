@@ -4,12 +4,25 @@ description: Direct several coding agents, threads or projects at once for one o
 license: MIT
 metadata:
   author: flisk-sh
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Direct agents
 
 Agents usually build faster than their owner can answer. The time goes on waiting for a yes, asking for the same yes twice, and reports that don't show whether an order was heard. Fix those before you add more agents or more checks.
+
+## Read the policy first
+
+If the owner has written rules for their agents, they win over the general advice below. Look for them before you ask.
+
+**For the projects of flisk-sh** they are in [references/agent-policy.jsonc](references/agent-policy.jsonc), next to this file. If it is missing, read [the source in flisk-sh/gel](https://github.com/flisk-sh/gel/blob/main/templates/shared/agent-policy/agent-policy.jsonc). Use it like this:
+
+- `messages`: who may write to whom, and for what. A route that is not there is closed.
+- `models`: which model does which job. When a job names a smaller model than yours, give that job to a helper or thread on that model, with the exact text to send or the thing to look at. If you can't choose a model there, say so instead of claiming it.
+- `changes`: what goes live alone and what always asks the owner. If a change fits both, ask.
+- `rules`: each one says what controls it. With `none`, nobody else will notice that you broke it.
+
+The file gives no yes to anything it does not name, and only the owner changes it. Never edit the copy here: GEL brings it up to date. **For anyone else**, that file is an example to write your own from.
 
 ## Settle these first
 
@@ -24,7 +37,8 @@ Agents usually build faster than their owner can answer. The time goes on waitin
 
    A standing yes comes only from the owner. A coordinator can't give it, widen it or infer it from "ok".
 3. **Limits the tools enforce.** Require checks to pass before a merge in the repository settings. Keep work that waits for a yes as a draft, so that no merge bot takes it.
-4. **What only the owner can do.** Sign-ins and permission prompts take longest. Ask for them before the work that needs them starts, and check the result while the owner is still there.
+4. **Which model does which job.** Passing on messages and looking whether something changed need a small model. Building, reviewing and deciding keep the one the owner chose. Every message costs the reader usage too, so send one only for a result, a problem or a need.
+5. **What only the owner can do.** Sign-ins and permission prompts take longest. Ask for them before the work that needs them starts, and check the result while the owner is still there.
 
 ## Give an order
 
