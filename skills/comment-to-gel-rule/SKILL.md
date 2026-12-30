@@ -24,7 +24,7 @@ node scripts/collect.mjs --org flisk-sh --since 2026-01-31
 node scripts/collect.mjs --org flisk-sh --since 2026-01-31 --author some-login --last 20
 ```
 
-`--author` and `--last` are for "use this reviewer's latest comments".
+`--author` and `--last` are for "use this reviewer's latest comments". Their ledger says `filtered`, and it is no starting point for step 7.
 
 It reads the three places where GitHub keeps review feedback: inline comments, the conversation, and the text of each review. Skip none: a reviewer who writes "changes requested" often puts the whole finding in the review text. It writes `comments.jsonl` and `ledger.json` to a new temporary folder, prints where, and exits 1 when a repository could not be read to the end. Name those repositories in your report. Never call a partial read an audit.
 
@@ -93,7 +93,7 @@ GEL merges green `claude/*` pull requests by itself. Open a draft when the owner
 
 ## 7. Keep it going
 
-Run step 1 again with `--since` set to the `startedAt` of the last complete ledger. For each new comment ask first: which rule should have caught this? A comment about a mistake that already has a rule is a bug in the rule, and comes before any new one.
+Run step 1 again with `--since` set to the `startedAt` of the last complete ledger that has no `filtered`. For each new comment ask first: which rule should have caught this? A comment about a mistake that already has a rule is a bug in the rule, and comes before any new one.
 
 Measure one number: pull requests in which a person had to write a comment that a rule already covers. It should fall. The number of rules is not a result.
 

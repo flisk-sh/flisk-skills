@@ -132,6 +132,8 @@ async function main() {
 
   const { comments: all, ledger } = await collect(ghGet, repos, since);
   const comments = pick(all, { author: values.author, last: values.last && Number(values.last) });
+  // what was filtered out is still unread for the next run
+  if (values.author || values.last) ledger.filtered = { author: values.author ?? null, last: values.last ? Number(values.last) : null };
   // Always a new folder of its own: no argument decides where this writes, and nothing lands in a checkout.
   const out = mkdtempSync(join(tmpdir(), 'review-comments-'));
   writeFileSync(join(out, 'comments.jsonl'), comments.map((comment) => `${JSON.stringify(comment)}\n`).join(''));
