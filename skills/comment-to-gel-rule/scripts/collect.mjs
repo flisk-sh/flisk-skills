@@ -111,18 +111,29 @@ export async function collect(get, repos, since, startedAt = new Date().toISOStr
   return { comments, ledger };
 }
 
+/** One reviewer's comments, newest last: `author` is a login in any case, `last` keeps only the newest that many. */
+export function pick(comments, { author, last } = {}) {
+  let out = author ? comments.filter((c) => c.author?.toLowerCase() === author.toLowerCase() && c.body?.trim()) : comments;
+  if (last) out = [...out].sort((a, b) => String(a.at).localeCompare(String(b.at))).slice(-last);
+  return out;
+}
+
 async function main() {
   const { values } = parseArgs({
-    options: { repos: { type: 'string' }, org: { type: 'string' }, since: { type: 'string' } },
+    options: { repos: { type: 'string' }, org: { type: 'string' }, since: { type: 'string' }, author: { type: 'string' }, last: { type: 'string' } },
   });
   if (!values.repos === !values.org) throw new Error('give either --repos owner/name,owner/name or --org name');
   if (values.since && Number.isNaN(Date.parse(values.since))) throw new Error(`--since is not a date: ${values.since}`);
+  if (values.last !== undefined && !/^[1-9]\d*$/.test(values.last)) throw new Error(`--last is not a count: ${values.last}`);
   const since = values.since && new Date(values.since).toISOString();
   const repos = values.repos
     ? values.repos.split(',').map((name) => name.trim()).filter(Boolean)
     : (await readAll(ghGet, `orgs/${values.org}/repos?sort=full_name`)).map((repo) => repo.full_name);
 
-  const { comments, ledger } = await collect(ghGet, repos, since);
+  const { comments: all, ledger } = await collect(ghGet, repos, since);
+  const comments = pick(all, { author: values.author, last: values.last && Number(values.last) });
+  // what was filtered out is still unread for the next run
+  if (values.author || values.last) ledger.filtered = { author: values.author ?? null, last: values.last ? Number(values.last) : null };
   // Always a new folder of its own: no argument decides where this writes, and nothing lands in a checkout.
   const out = mkdtempSync(join(tmpdir(), 'review-comments-'));
   writeFileSync(join(out, 'comments.jsonl'), comments.map((comment) => `${JSON.stringify(comment)}\n`).join(''));
