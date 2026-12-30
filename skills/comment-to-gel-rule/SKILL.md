@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs git, Node 22 or newer, a signed-in GitHub CLI (gh), and a checkout of flisk-sh/gel to build in.
 metadata:
   author: flisk-sh
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Comment to GEL rule
@@ -21,12 +21,16 @@ For one comment, open its thread and go to step 2. For a history, run from this 
 ```bash
 node scripts/collect.mjs --repos flisk-sh/gel,flisk-sh/chat
 node scripts/collect.mjs --org flisk-sh --since 2026-01-31
+node scripts/collect.mjs --org flisk-sh --since 2026-01-31 --author some-login --last 20
 ```
+
+`--author` and `--last` are for "use this reviewer's latest comments".
 
 It reads the three places where GitHub keeps review feedback: inline comments, the conversation, and the text of each review. Skip none: a reviewer who writes "changes requested" often puts the whole finding in the review text. It writes `comments.jsonl` and `ledger.json` to a new temporary folder, prints where, and exits 1 when a repository could not be read to the end. Name those repositories in your report. Never call a partial read an audit.
 
 ## 2. Read down to the cause
 
+- Read approvals too. A reviewer's notes under an approval ("tests failed on Windows") often name the same cause as their change requests.
 - Read the thread to its end. Reviewers correct themselves, and authors show that a finding was wrong. A withdrawn comment is not a lesson.
 - Drop "looks good", status notes and bot summaries. Keep bot findings apart from what people wrote.
 - Write each lesson as something that must always hold. "Remember to paginate" is a wish. "A verdict over a list of checks needs every page, and an unread page is not a pass" can be tested.
@@ -57,7 +61,7 @@ Search every checkout you have for live cases of each candidate and open the hit
 
 ICE is impact x confidence x ease, each from 1 to 10. Impact is how many pull requests it would have spared and how bad a miss is. Confidence is how surely a machine recognises it; 7 or more needs a link. Ease includes the fixer. GEL's `ice-score` guard checks the sums.
 
-**Wait for the owner to pick, then build only what was picked.** Skip this stop when they already named the rule to build.
+**Wait for the owner to pick, then build only what was picked.** Skip this stop when they already named the rule, or asked for rules from these comments that fix themselves: then build every candidate that passes step 5, and give them the table with what was built and what was not.
 
 ## 5. Build the guard and the fixer
 

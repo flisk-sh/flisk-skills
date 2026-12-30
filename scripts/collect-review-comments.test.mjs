@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { collect, readAll } from '../skills/comment-to-gel-rule/scripts/collect.mjs';
+import { collect, readAll, pick } from '../skills/comment-to-gel-rule/scripts/collect.mjs';
 
 const user = (login, type = 'User') => ({ login, type });
 const at = '2026-02-01T00:00:00Z';
@@ -72,4 +72,11 @@ test('since leaves out older pull requests and older reviews', async () => {
   assert.ok(!comments.some((c) => c.body === 'old'));
   assert.ok(!asked.some((path) => path.includes('/pulls/6/')));
   assert.ok(asked.filter((path) => path.includes('/comments?')).every((path) => path.includes('since=2026-01-01')));
+});
+
+test('one reviewer: their newest comments with words, whatever the case of the login', () => {
+  const c = (author, at, body = 'x') => ({ author, at, body });
+  const all = [c('Ann', '2026-01-03'), c('bob', '2026-01-02'), c('ann', '2026-01-01'), c('ann', '2026-01-04', ''), c('ann', '2026-01-02')];
+  assert.deepEqual(pick(all, { author: 'ANN', last: 2 }).map((x) => x.at), ['2026-01-02', '2026-01-03']);
+  assert.equal(pick(all).length, 5);
 });
